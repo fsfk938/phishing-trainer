@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="СТОП·ФИШИНГ - интерактивный русскоязычный тренажёр по защите от фишинга: 25 учебных ситуаций, обучение, тесты до и после, разбор ошибок и сохранение результата.">
+  <meta name="theme-color" content="#f6faf7">
+  <title>СТОП·ФИШИНГ - интерактивный тренажёр по защите от фишинга</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f7b5b'/%3E%3Cpath d='M32 12l16 6v13c0 10-6.5 17.5-16 22-9.5-4.5-16-12-16-22V18l16-6z' fill='none' stroke='white' stroke-width='4'/%3E%3Cpath d='M25 32l5 5 10-11' fill='none' stroke='%23c8f37a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">Перейти к содержанию</a>
+
+  <div class="page-decor" aria-hidden="true">
+    <span class="page-decor__glow page-decor__glow--one"></span>
+    <span class="page-decor__glow page-decor__glow--two"></span>
+  </div>
+
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <div class="brand" aria-label="СТОП·ФИШИНГ">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" focusable="false">
+            <path d="M16 5l10 4v7c0 6.2-3.8 10.8-10 13-6.2-2.2-10-6.8-10-13V9l10-4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M11.5 16.2l3.2 3.2 5.8-6.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand__name">СТОП<span>·</span>ФИШИНГ</span>
+      </div>
+      <span class="topbar__label">Учебный проект</span>
+    </div>
+  </header>
+
+  <main class="container app-main" id="app" tabindex="-1">
+    <div class="app-state" id="app-loader" role="status" aria-live="polite">
+      <span class="spinner" aria-hidden="true"></span>
+      <p>Загружаем тренажёр…</p>
+    </div>
+
+    <div class="app-state app-state--error" id="load-error" hidden>
+      <span class="app-state__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false"><path d="M12 4l9 16H3L12 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9v4.5M12 17h.01" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </span>
+      <h1>Не удалось загрузить data.json</h1>
+      <p>Обычно так бывает, если открыть <code>index.html</code> двойным щелчком: браузер запрещает читать локальный JSON. Запустите папку через локальный веб-сервер или откройте сайт на GitHub Pages.</p>
+      <pre><code>python3 -m http.server 8000</code></pre>
+      <p>Затем перейдите по адресу <span class="mono">http://localhost:8000</span>. Подробная инструкция - в README.</p>
+    </div>
+
+    <section class="screen screen--start" id="screen-start" data-screen="start" hidden>
+      <div class="hero">
+        <div class="hero__copy">
+          <div class="eyebrow">
+            <span class="eyebrow__dot" aria-hidden="true"></span>
+            Интерактивный тренажёр · 25 ситуаций
+          </div>
+          <h1 class="hero__title">Научись видеть <span class="text-highlight">фишинг</span> до того, как нажмёшь</h1>
+          <p class="hero__lead">Письма, СМС, мессенджеры, сайты и QR-коды. Учебные, но похожие на настоящие. Ошибайтесь без последствий - и проверяйте себя до и после обучения.</p>
+          <div class="hero__actions">
+            <button class="btn btn--primary btn--lg" type="button" data-action="start-session">
+              Начать
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <span class="hero__meta">≈ 15-20 минут · без регистрации</span>
+          </div>
+          <ul class="hero__facts" aria-label="Что внутри тренажёра">
+            <li><span class="fact-check" aria-hidden="true">✓</span>25 ситуаций</li>
+            <li><span class="fact-check" aria-hidden="true">✓</span>6 признаков обмана</li>
+            <li><span class="fact-check" aria-hidden="true">✓</span>тест до и после</li>
+          </ul>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <span class="hero-art__halo"></span>
+          <div class="art-card art-card--back">
+            <div class="art-card__bar">
+              <span class="art-card__kind">Письмо</span>
+              <span class="art-card__time">сейчас</span>
+            </div>
+            <div class="art-card__sender">
+              <span class="art-avatar art-avatar--blue">Г</span>
+              <div>
+                <strong>Госуслуги</strong>
+                <span class="art-domain">gosuslugi-vyplata.example</span>
+              </div>
+            </div>
+            <p>Вам одобрена выплата 12 000 ₽. Подтвердите карту по ссылке.</p>
+            <span class="art-link">Получить выплату</span>
+          </div>
+          <div class="art-card art-card--front">
+            <div class="art-card__bar">
+              <span class="art-card__kind">MAX</span>
+              <span class="art-card__time">сейчас</span>
+            </div>
+            <div class="art-card__sender">
+              <span class="art-avatar art-avatar--purple">С</span>
+              <div>
+                <strong>Служба безопасности</strong>
+                <span class="art-domain">@max_security_000</span>
+              </div>
+            </div>
+            <p>Срочно пришлите код из SMS, иначе доступ будет потерян.</p>
+            <span class="art-flag">Требуют код</span>
+          </div>
+          <div class="art-shield">
+            <svg viewBox="0 0 120 120" focusable="false">
+              <circle cx="60" cy="60" r="58" fill="#0f7b5b"/>
+              <circle cx="60" cy="60" r="47" fill="#0a5b43"/>
+              <path d="M60 28l25 10v17c0 15.5-9.5 27-25 32.5C44.5 82 35 70.5 35 55V38l25-10z" fill="none" stroke="#fff" stroke-width="4.5" stroke-linejoin="round"/>
+              <path d="M48 59l8 8 16-18" fill="none" stroke="#c8f37a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="art-chip art-chip--one">Подозрительный домен</span>
+          <span class="art-chip art-chip--two">Просят код из SMS</span>
+        </div>
+      </div>
+
+      <section class="impact-band" aria-labelledby="impact-title">
+        <div class="impact-band__copy">
+          <span class="impact-band__eyebrow">Почему это важно</span>
+          <h2 id="impact-title">Один клик может стоить денег. Проверка занимает меньше минуты.</h2>
+        </div>
+        <div class="impact-band__stats">
+          <div class="impact-stat">
+            <strong>7,25 <small>млрд ₽</small></strong>
+            <span>похищено у россиян в III квартале 2026 года</span>
+          </div>
+          <div class="impact-stat impact-stat--accent">
+            <strong>7,2<small>%</small></strong>
+            <span>этой суммы вернули банки пострадавшим</span>
+          </div>
+        </div>
+        <p class="impact-band__source">По данным Банка России, обзор операций за III квартал 2026 года</p>
+      </section>
+
+      <section class="journey" aria-labelledby="journey-title">
+        <div class="section-heading section-heading--center">
+          <span class="eyebrow">Коротко о главном</span>
+          <h2 id="journey-title">Как устроен тренажёр</h2>
+        </div>
+        <div class="journey-grid">
+          <article class="journey-card">
+            <span class="journey-card__num">01</span>
+            <h3>Входной тест</h3>
+            <p>10 вопросов, чтобы понять стартовый уровень. Результат сохраняется.</p>
+          </article>
+          <article class="journey-card">
+            <span class="journey-card__num">02</span>
+            <h3>Обучение</h3>
+            <p>6 признаков фишинга и 4 шага безопасного поведения - без длинных лекций.</p>
+          </article>
+          <article class="journey-card">
+            <span class="journey-card__num">03</span>
+            <h3>Практика</h3>
+            <p>25 ситуаций: письма, СМС, мессенджеры, сайты и QR-коды. С разбором после каждого выбора.</p>
+          </article>
+          <article class="journey-card">
+            <span class="journey-card__num">04</span>
+            <h3>Итог</h3>
+            <p>10 других вопросов, сравнение результатов, работа над ошибками и рекомендации.</p>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <section class="screen screen--quiz" id="screen-test" data-screen="test" hidden>
+      <div class="page-head">
+        <div>
+          <span class="eyebrow" id="test-eyebrow">Входной тест</span>
+          <h1 class="page-title" id="test-title">Проверим стартовый уровень</h1>
+          <p class="page-subtitle" id="test-subtitle">10 вопросов о фишинге. Отвечайте честно - это не оценка, а точка отсчёта.</p>
+        </div>
+        <div class="page-head__meta">
+          <span class="page-counter" id="test-progress-label">Вопрос 1 из 10</span>
+        </div>
+      </div>
+      <div class="progress" id="test-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="10" aria-label="Прогресс теста">
+        <div class="progress__bar" id="test-progress-bar"></div>
+      </div>
+      <div class="quiz-layout">
+        <div class="quiz-card">
+          <div class="quiz-card__label">Выберите один ответ</div>
+          <h2 class="quiz-card__question" id="test-question"></h2>
+          <div id="test-sample"></div>
+          <div class="test-options" id="test-options" role="group" aria-labelledby="test-question"></div>
+          <div class="quiz-actions">
+            <span class="quiz-actions__note">Ответы и разбор появятся после завершения.</span>
+            <button class="btn btn--primary" id="test-next" type="button" data-action="test-next" disabled>Далее</button>
+          </div>
+        </div>
+        <aside class="quiz-aside" aria-label="Подсказка к тесту">
+          <div class="aside-card">
+            <span class="aside-card__icon" id="test-aside-icon"></span>
+            <h2 id="test-aside-title"></h2>
+            <p id="test-aside-text"></p>
+          </div>
+          <span class="aside-note">Прогресс сохраняется в этом браузере</span>
+        </aside>
+      </div>
+    </section>
+
+    <section class="screen screen--result" id="screen-pre-result" data-screen="pre-result" hidden>
+      <div id="pre-result-content"></div>
+    </section>
+
+    <section class="screen screen--learn" id="screen-learn" data-screen="learn" hidden>
+      <div class="page-head page-head--center">
+        <span class="eyebrow">Обучение</span>
+        <h1 class="page-title">Шесть признаков, которые выдают фишинг</h1>
+        <p class="page-subtitle">Коротко о главном - а затем сразу практика на 25 ситуациях. Не обязательно заучивать всё: важно замечать совокупность сигналов.</p>
+      </div>
+
+      <div class="rules-grid" id="learn-rules"></div>
+
+      <div class="learning-callout">
+        <span class="learning-callout__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false"><path d="M12 3l8 4v5c0 5-3.2 8.8-8 10-4.8-1.2-8-5-8-10V7l8-4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.5 12l2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <p><strong>Главное правило:</strong> если сообщение торопит, просит секретные данные или уводит на незнакомый адрес - остановитесь и проверьте информацию через официальный канал.</p>
+      </div>
+
+      <section class="steps-section" aria-labelledby="steps-title">
+        <div class="section-heading">
+          <span class="eyebrow">Алгоритм действий</span>
+          <h2 id="steps-title">Четыре шага безопасного поведения</h2>
+          <p>Если сомневаетесь - не нажимайте. Сначала проверьте.</p>
+        </div>
+        <div class="steps-grid" id="learn-steps"></div>
+      </section>
+
+      <details class="domain-details">
+        <summary>
+          <span class="domain-details__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><rect x="4" y="5" width="16" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 9h16M8 13h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          <span>Справка: официальные учебные адреса</span>
+          <span class="details-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="domain-list" id="official-domains-list"></div>
+        <p class="domain-note" id="official-domains-note"></p>
+      </details>
+
+      <section class="extra-notes" aria-labelledby="extra-title">
+        <div class="section-heading">
+          <h2 id="extra-title">Ещё три важные вещи</h2>
+        </div>
+        <div class="extra-notes__grid" id="learn-extra-notes"></div>
+      </section>
+
+      <section class="settings-panel" aria-labelledby="settings-title">
+        <div class="settings-panel__copy">
+          <span class="eyebrow">Настройки тренировки</span>
+          <h2 id="settings-title">Выберите режим</h2>
+          <p>Все 25 ситуаций останутся в тренировке. Сложность меняет подсказки, а случайный порядок перемешивает ситуации.</p>
+        </div>
+        <fieldset class="settings-group">
+          <legend>Сложность</legend>
+          <div class="segmented">
+            <label class="segmented__item">
+              <input type="radio" name="difficulty" value="easy" data-setting="difficulty">
+              <span class="segmented__box">
+                <strong>Лёгкий</strong>
+                <small>Подсказка видна сразу</small>
+              </span>
+            </label>
+            <label class="segmented__item">
+              <input type="radio" name="difficulty" value="medium" data-setting="difficulty">
+              <span class="segmented__box">
+                <strong>Средний</strong>
+                <small>Подсказка по кнопке</small>
+              </span>
+            </label>
+            <label class="segmented__item">
+              <input type="radio" name="difficulty" value="hard" data-setting="difficulty">
+              <span class="segmented__box">
+                <strong>Сложный</strong>
+                <small>Без подсказок</small>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+        <label class="check-row" for="random-order">
+          <input type="checkbox" id="random-order" name="randomOrder" data-setting="randomOrder">
+          <span>
+            <strong>Случайный порядок</strong>
+            <small>Перемешать все 25 ситуаций</small>
+          </span>
+        </label>
+      </section>
+
+      <div class="learn-cta">
+        <button class="btn btn--primary btn--lg" type="button" data-action="start-training">
+          Перейти к тренажёру
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span>25 ситуаций · разбор после каждого выбора</span>
+      </div>
+    </section>
+
+    <section class="screen screen--train" id="screen-train" data-screen="train" hidden>
+      <div class="page-head page-head--train">
+        <div>
+          <span class="eyebrow" id="train-eyebrow">Практика</span>
+          <h1 class="page-title page-title--sm" id="train-title">Найдите мошенника</h1>
+          <p class="page-subtitle" id="train-subtitle">Внимательно прочитайте сообщение и выберите действие. После выбора появится разбор.</p>
+        </div>
+        <div class="train-stats" aria-label="Статистика тренировки">
+          <div class="stat-chip">
+            <span>Ситуация</span>
+            <strong id="train-progress-label">1 из 25</strong>
+          </div>
+          <div class="stat-chip stat-chip--green">
+            <span>Верно</span>
+            <strong id="train-correct">0</strong>
+          </div>
+        </div>
+      </div>
+      <div class="progress" id="train-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="4" aria-label="Прогресс тренировки">
+        <div class="progress__bar" id="train-progress-bar"></div>
+      </div>
+      <div class="train-meta">
+        <span class="train-mode" id="train-mode-label"></span>
+        <div class="train-meta__right">
+          <button class="btn btn--ghost btn--small" id="stop-remediation" type="button" data-action="stop-remediation" hidden>К итогам</button>
+          <span class="demo-note">Учебные примеры · ссылки не работают</span>
+        </div>
+      </div>
+      <div id="train-content"></div>
+    </section>
+
+    <section class="screen screen--results" id="screen-results" data-screen="results" hidden>
+      <div id="results-content"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>© 2026 Никита Филимонов Алексеевич · индивидуальный проект</p>
+      <p class="site-footer__note">Все кейсы учебные. Домены в зоне <span class="mono">.example</span> не существуют, ссылки не работают. Прогресс хранится только в этом браузере.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <noscript>
+    <div class="noscript">Для работы тренажёра включите JavaScript в браузере.</div>
+  </noscript>
+
+  <script src="script.js"></script>
+</body>
+</html>
